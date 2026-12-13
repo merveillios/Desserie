@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+next-env.d.ts
+*.tsbuildinfo
+# Photos stay local until you own the rights to publish them (see README).
+public/photos/*.jpg
