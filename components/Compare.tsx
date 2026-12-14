@@ -1,8 +1,8 @@
 "use client";
 // Before/after slider adapted from Motion Primitives "Image Comparison" (21st.dev),
-// switched to pointer events and given keyboard support.
-import { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+// switched to pointer events and given keyboard support, an intro sweep and crossfades.
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform, type AnimationPlaybackControls } from "motion/react";
 
 export type ComparePack = {
   name: string;
@@ -16,14 +16,33 @@ export function Compare({ packs, labels, className = "" }: { packs: ComparePack[
   const [packIdx, setPackIdx] = useState(0);
   const [sampleIdx, setSampleIdx] = useState(0);
   const [pos, setPos] = useState(50);
+  const [touched, setTouched] = useState(false);
   const dragging = useRef(false);
+  const frame = useRef<HTMLDivElement>(null);
+  const sweep = useRef<AnimationPlaybackControls | null>(null);
+  const inView = useInView(frame, { once: true, amount: 0.6 });
+  const reduced = useReducedMotion();
   const value = useMotionValue(50);
   const spring = useSpring(value, { stiffness: 400, damping: 40 });
   const clip = useTransform(spring, (v) => `inset(0 0 0 ${v}%)`);
   const left = useTransform(spring, (v) => `${v}%`);
+  // Each label fades out as its side gets covered.
+  const beforeOpacity = useTransform(spring, [4, 18], [0, 1]);
+  const afterOpacity = useTransform(spring, [82, 96], [1, 0]);
+
+  // First time the slider is on screen, sweep it once so people see it moves.
+  useEffect(() => {
+    if (!inView || reduced) return;
+    sweep.current = animate(value, [50, 24, 76, 50], { duration: 2.4, ease: "easeInOut", delay: 0.3 });
+    return () => sweep.current?.stop();
+  }, [inView, reduced, value]);
 
   const pack = packs[packIdx];
   const sample = pack.samples[sampleIdx];
+  const take = () => {
+    sweep.current?.stop();
+    setTouched(true);
+  };
   const set = (v: number) => {
     const p = Math.min(100, Math.max(0, v));
     value.set(p);
@@ -37,6 +56,7 @@ export function Compare({ packs, labels, className = "" }: { packs: ComparePack[
   return (
     <div className={className}>
       <div
+        ref={frame}
         role="slider"
         tabIndex={0}
         aria-label={labels.slider}
@@ -46,6 +66,7 @@ export function Compare({ packs, labels, className = "" }: { packs: ComparePack[
         className="relative aspect-[4/5] w-full cursor-ew-resize touch-pan-y select-none overflow-clip rounded-[24px] sm:aspect-[3/2] md:rounded-[32px]"
         style={{ backgroundColor: pack.color }}
         onPointerDown={(e) => {
+          take();
           dragging.current = true;
           e.currentTarget.setPointerCapture(e.pointerId);
           fromPointer(e);
@@ -57,25 +78,41 @@ export function Compare({ packs, labels, className = "" }: { packs: ComparePack[
           if (e.key === "ArrowLeft") set(pos - 5);
           else if (e.key === "ArrowRight") set(pos + 5);
           else return;
+          take();
           e.preventDefault();
         }}
       >
-        {sample.before && <img src={sample.before} alt={`${labels.before}: ${sample.label}`} draggable={false} className="absolute inset-0 h-full w-full object-cover" />}
-        {sample.after && (
-          <motion.img
-            src={sample.after}
-            alt={`${labels.after} · ${pack.name}: ${sample.label}`}
-            draggable={false}
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ clipPath: clip }}
-          />
-        )}
-        <motion.div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white/80" style={{ left }}>
-          <span className="glass absolute left-1/2 top-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-sm text-cocoa">↔</span>
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={`${packIdx}-${sampleIdx}`}
+            className="absolute inset-0"
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {sample.before && <img src={sample.before} alt={`${labels.before}: ${sample.label}`} draggable={false} className="absolute inset-0 h-full w-full object-cover" />}
+            {sample.after && (
+              <motion.img
+                src={sample.after}
+                alt={`${labels.after} · ${pack.name}: ${sample.label}`}
+                draggable={false}
+                className="absolute inset-0 h-full w-full object-cover"
+                style={{ clipPath: clip }}
+              />
+            )}
+          </motion.div>
+        </AnimatePresence>
+
+        <motion.div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white/90" style={{ left }}>
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            {!touched && !reduced && <span className="absolute inset-0 animate-ping rounded-full bg-white/60" />}
+            <span className="glass relative grid size-11 place-items-center rounded-full text-sm text-cocoa">↔</span>
+          </span>
         </motion.div>
 
         {packs.length > 1 && (
-          <div role="group" className="glass absolute left-1/2 top-4 flex -translate-x-1/2 gap-1 rounded-full p-1" onPointerDown={(e) => e.stopPropagation()}>
+          <div role="group" className="glass absolute left-1/2 top-3 flex -translate-x-1/2 gap-1 rounded-full p-1" onPointerDown={(e) => e.stopPropagation()}>
             {packs.map((p, i) => (
               <button
                 key={p.name}
@@ -85,21 +122,24 @@ export function Compare({ packs, labels, className = "" }: { packs: ComparePack[
                   setPackIdx(i);
                   setSampleIdx(0);
                 }}
-                className={`rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors sm:px-5 ${i === packIdx ? "bg-cocoa text-cream" : "text-cocoa hover:bg-white/60"}`}
+                className={`relative rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors sm:px-5 ${i === packIdx ? "text-cream" : "text-cocoa hover:bg-white/60"}`}
               >
-                {p.name}
+                {i === packIdx && <motion.span layoutId="compare-pack" className="absolute inset-0 rounded-full bg-cocoa" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+                <span className="relative">{p.name}</span>
               </button>
             ))}
           </div>
         )}
 
-        <span className="glass pointer-events-none absolute bottom-4 left-4 rounded-full px-3.5 py-2 text-xs font-medium text-cocoa">{labels.before}</span>
-        <span className="glass pointer-events-none absolute bottom-4 right-4 rounded-full px-3.5 py-2 text-xs font-medium text-cocoa">
+        <motion.span style={{ opacity: beforeOpacity }} className="glass pointer-events-none absolute bottom-3 left-3 rounded-full px-3 py-1.5 text-xs font-medium text-cocoa">
+          {labels.before}
+        </motion.span>
+        <motion.span style={{ opacity: afterOpacity }} className="glass pointer-events-none absolute bottom-3 right-3 rounded-full px-3 py-1.5 text-xs font-medium text-cocoa">
           {labels.after} · {pack.name}
-        </span>
+        </motion.span>
       </div>
 
-      <div className="mt-6 flex flex-col items-center gap-4">
+      <div className="mt-5 flex flex-col items-center gap-3">
         <div className="flex gap-3">
           {pack.samples.map((s, i) => (
             <button
@@ -108,14 +148,14 @@ export function Compare({ packs, labels, className = "" }: { packs: ComparePack[
               aria-label={`${labels.sample}: ${s.label}`}
               aria-pressed={i === sampleIdx}
               onClick={() => setSampleIdx(i)}
-              className={`size-14 overflow-clip rounded-2xl border-2 transition md:size-16 ${i === sampleIdx ? "border-cocoa" : "border-transparent opacity-70 hover:opacity-100"}`}
+              className={`size-14 overflow-clip rounded-2xl border-2 transition duration-300 active:scale-95 md:size-16 ${i === sampleIdx ? "border-cocoa" : "border-transparent opacity-70 hover:opacity-100"}`}
               style={{ backgroundColor: pack.color }}
             >
               {s.before && <img src={s.before} alt="" className="h-full w-full object-cover" />}
             </button>
           ))}
         </div>
-        <p className="text-sm text-muted">
+        <p className="text-center text-sm text-muted">
           {sample.label} — {labels.hint}
         </p>
       </div>

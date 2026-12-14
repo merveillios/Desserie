@@ -5,12 +5,12 @@ import { Compare } from "@/components/Compare";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { Nav } from "@/components/Nav";
-import { BuyButton, PackCard } from "@/components/PackCard";
+import { BuyButton, PackCard, Price } from "@/components/PackCard";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
 import { Tilt } from "@/components/Tilt";
-import { PACKS, PACK_IDS, PRICE, T, isLang, isPack } from "@/lib/content";
+import { PACKS, PACK_IDS, T, isLang, isPack } from "@/lib/content";
 import { comparePacks, galleryShots } from "@/lib/props";
 
 type Props = { params: Promise<{ lang: string; pack: string }> };
@@ -41,33 +41,31 @@ export default async function PackPage({ params }: Props) {
       <Nav lang={lang} alt={`/${lang === "id" ? "en" : "id"}/${id}`} />
       <main>
         {/* Hero */}
-        <section className="px-5 pb-16 pt-28 md:px-12 md:pb-28 md:pt-36">
-          <div className="mb-12 flex flex-col items-center text-center">
+        <section className="px-5 pb-14 pt-24 md:px-12 md:pb-24 md:pt-32">
+          <div className="mb-8 flex flex-col items-center text-center md:mb-12">
             <p className="eyebrow">{p.eyebrow}</p>
-            <h1 className="mt-4 font-serif text-[clamp(72px,11vw,136px)] leading-[0.9] tracking-[-0.03em]">{pack.name}</h1>
-            <p className="mt-4 text-lg text-cocoa-700 md:text-xl">{pack.tagline[lang]}</p>
+            <h1 className="mt-3 font-serif text-[clamp(60px,10vw,120px)] leading-[0.9] tracking-[-0.03em]">{pack.name}</h1>
+            <p className="mt-3 text-base text-cocoa-700 md:text-lg">{pack.tagline[lang]}</p>
           </div>
-          <div className="relative mx-auto flex min-h-[480px] max-w-[1120px] items-end justify-end overflow-clip rounded-[24px] p-2.5 md:h-[580px] md:rounded-[32px] md:p-6">
+          <div className="relative mx-auto flex min-h-[440px] max-w-[1120px] items-end justify-end overflow-clip rounded-[24px] p-2.5 md:h-[540px] md:rounded-[32px] md:p-6">
             <Photo name={pack.cover} color={pack.color} alt={pack.name} eager className="absolute inset-0" />
-            <div className="glass relative w-full rounded-[20px] p-4 text-cocoa md:max-w-[480px] md:rounded-[28px] md:p-7">
-              <dl className="divide-y divide-white/70">
+            <div className="glass relative w-full rounded-[18px] p-4 text-cocoa md:max-w-[440px] md:rounded-[24px] md:p-6">
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
                 {p.specs(pack.presets.length).map(([k, v]) => (
-                  <div key={k} className="flex items-baseline justify-between gap-4 py-2 text-sm first:pt-0 md:py-2.5 md:text-[15px]">
-                    <dt className="font-medium">{k}</dt>
-                    <dd className="text-right text-[13px] text-cocoa-700 md:text-sm">{v}</dd>
+                  <div key={k}>
+                    <dt className="text-[15px] font-semibold leading-snug">{k}</dt>
+                    <dd className="text-[13px] leading-snug text-cocoa-700">{v}</dd>
                   </div>
                 ))}
               </dl>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/70 pt-3 md:mt-4 md:pt-4">
-                <p>
-                  <span className="block text-lg font-semibold tracking-tight">{PRICE[lang]}</span>
-                  <span className="text-[13px] text-muted">{t.card.note}</span>
-                </p>
-                <div className="flex gap-2">
-                  <Link href="#examples" className="inline-flex h-11 items-center rounded-full border border-cocoa/20 bg-white/60 px-4 text-sm font-medium md:h-12 md:px-5 md:text-[15px] transition-colors hover:bg-white">
+              <div className="mt-4 border-t border-white/70 pt-4">
+                <Price lang={lang} big />
+                <p className="mt-1 text-[13px] text-cocoa-700">{t.card.note}</p>
+                <div className="mt-4 flex gap-2">
+                  <a href="#examples" className="inline-flex h-11 flex-1 items-center justify-center rounded-full border border-cocoa/20 bg-white/60 px-4 text-sm font-medium transition-colors hover:bg-white md:flex-none">
                     {p.examples}
-                  </Link>
-                  <BuyButton pack={pack} lang={lang} />
+                  </a>
+                  <BuyButton pack={pack} lang={lang} className="flex-1 md:flex-none" />
                 </div>
               </div>
             </div>
@@ -111,7 +109,7 @@ export default async function PackPage({ params }: Props) {
           <div className="px-5 md:px-12">
             <SectionTitle eyebrow={t.gallery.eyebrow} title={p.galleryTitle(pack.name)} center={false} />
           </div>
-          <Gallery shots={galleryShots([id])} view={t.view} />
+          <Gallery shots={galleryShots([id])} labels={{ ...t.gallery, view: t.view }} />
         </section>
 
         {/* Other packs */}
@@ -120,11 +118,11 @@ export default async function PackPage({ params }: Props) {
           <div className="mx-auto grid max-w-[1120px] gap-4 md:grid-cols-2 md:gap-5">
             {others.map((oid) => (
               <Reveal key={oid}>
-                <Tilt className="relative h-[380px] overflow-clip rounded-[24px] md:h-[400px] md:rounded-[32px]">
+                <Tilt className="relative h-[340px] overflow-clip rounded-[24px] md:h-[360px] md:rounded-[32px]">
                   <Photo name={PACKS[oid].cover} color={PACKS[oid].color} alt={PACKS[oid].name} className="absolute inset-0" />
                   <Link href={`/${lang}/${oid}`} data-cursor={t.view} aria-label={t.card.open(PACKS[oid].name)} className="absolute inset-0" />
                   <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 md:inset-x-6 md:bottom-6 [&>*]:pointer-events-auto">
-                    <PackCard pack={PACKS[oid]} lang={lang} compact />
+                    <PackCard pack={PACKS[oid]} lang={lang} />
                   </div>
                 </Tilt>
               </Reveal>

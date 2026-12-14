@@ -26,7 +26,7 @@ export function HowTo({ tabs, steps, photo }: { tabs: string[]; steps: [string, 
             <li key={title} className="border-white/60 px-4 py-5 max-md:even:border-l max-md:[&:nth-child(n+3)]:border-t md:border-l md:px-8 md:py-9 md:first:border-l-0">
               <span className="font-serif text-3xl text-cherry md:text-5xl">{i + 1}</span>
               <h3 className="mt-2 font-medium md:mt-4">{title}</h3>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-cocoa-700 md:text-sm">{text[tab]}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-cocoa-700">{text[tab]}</p>
             </li>
           ))}
         </ol>

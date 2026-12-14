@@ -36,11 +36,14 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
           <div className="absolute inset-0 bg-cocoa/70" />
           <div className="relative flex flex-col items-center px-5 pt-10 text-center">
+            <p className="glass-dark mb-5 rounded-full px-4 py-1.5 text-[13px] font-medium text-cream">
+              {t.promo.badge} · {t.promo.off}
+            </p>
             <h1 className="font-serif text-[clamp(76px,15vw,200px)] leading-[0.9] tracking-[-0.03em]">Desserie</h1>
             <p className="mt-2 font-serif text-[clamp(22px,2.4vw,36px)] italic">{t.hero.sub}</p>
-            <Link href={`/${lang}#shop`} className="glass mt-7 inline-flex h-12 md:mt-10 items-center gap-2 rounded-full px-7 text-[15px] font-medium text-cocoa transition-transform hover:-translate-y-0.5">
+            <a href={`/${lang}#shop`} className="glass mt-7 inline-flex h-12 md:mt-10 items-center gap-2 rounded-full px-7 text-[15px] font-medium text-cocoa transition-transform hover:-translate-y-0.5">
               {t.hero.cta} <span aria-hidden>→</span>
-            </Link>
+            </a>
           </div>
         </section>
 
@@ -53,11 +56,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               const pack = PACKS[id];
               return (
                 <div key={id} className={`w-[84%] shrink-0 snap-center md:w-auto ${i === 0 ? "md:row-span-2" : ""}`}>
-                  <Tilt className={`relative h-[420px] overflow-clip rounded-[24px] md:rounded-[32px] ${i === 0 ? "md:h-[600px]" : "md:h-[290px]"}`}>
+                  <Tilt className={`relative h-[380px] overflow-clip rounded-[24px] md:rounded-[32px] ${i === 0 ? "md:h-[540px]" : "md:h-[260px]"}`}>
                     <Photo name={pack.cover} color={pack.color} alt={pack.name} className="absolute inset-0" />
                     <Link href={`/${lang}/${id}`} data-cursor={t.view} aria-label={t.card.open(pack.name)} className="absolute inset-0" />
                     <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 md:inset-x-6 md:bottom-6 [&>*]:pointer-events-auto">
-                      <PackCard pack={pack} lang={lang} compact />
+                      <PackCard pack={pack} lang={lang} />
                     </div>
                   </Tilt>
                 </div>
@@ -80,7 +83,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="px-5 md:px-12">
             <SectionTitle eyebrow={t.gallery.eyebrow} title={t.gallery.title} center={false} />
           </div>
-          <Gallery shots={galleryShots(PACK_IDS)} view={t.view} />
+          <Gallery shots={galleryShots(PACK_IDS)} labels={{ ...t.gallery, view: t.view }} />
         </section>
 
         {/* How to */}
@@ -111,24 +114,24 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
         {/* Closing CTA */}
         <section className="px-5 pb-16 md:px-12 md:pb-28">
-          <Reveal className="relative mx-auto grid h-[440px] max-w-[1120px] place-items-center overflow-clip rounded-[24px] md:h-[480px] md:rounded-[32px]">
+          <Reveal className="relative mx-auto grid h-[360px] max-w-[1120px] place-items-center overflow-clip rounded-[24px] md:h-[440px] md:rounded-[32px]">
             <div className="absolute inset-0 grid grid-cols-3">
               {CTA_PHOTOS.map((p) => (
                 <Photo key={p} name={p} color={neutral} className="h-full" />
               ))}
             </div>
-            <div className="glass relative mx-5 flex max-w-[510px] flex-col items-center rounded-[28px] px-7 py-10 text-center md:px-14">
-              <h2 className="font-serif text-[44px] leading-none md:text-[64px]">
+            <div className="glass relative mx-5 flex max-w-[510px] flex-col items-center rounded-[24px] px-6 py-8 text-center md:px-12 md:py-10">
+              <h2 className="font-serif text-[36px] leading-none md:text-[56px]">
                 {t.cta.title.map((l) => (
                   <span key={l} className="block">
                     {l}
                   </span>
                 ))}
               </h2>
-              <p className="mt-5 text-cocoa-700">{t.cta.sub}</p>
-              <Link href={`/${lang}#shop`} className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-cocoa px-7 text-[15px] font-medium text-cream transition-colors hover:bg-cocoa-700">
+              <p className="mt-3 text-cocoa-700">{t.cta.sub}</p>
+              <a href={`/${lang}#shop`} className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-cocoa px-6 text-sm font-medium text-cream transition-colors hover:bg-cocoa-700">
                 {t.cta.button} <span aria-hidden>→</span>
-              </Link>
+              </a>
             </div>
           </Reveal>
         </section>

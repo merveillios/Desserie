@@ -11,7 +11,8 @@ export function InfiniteSlider({
   durationOnHover,
   className = "",
 }: {
-  children: React.ReactNode;
+  /** Called twice: once for the real items, once for the hidden copy that makes the loop seamless. */
+  children: (copy: boolean) => React.ReactNode;
   gap?: number;
   /** Seconds for one full loop. */
   duration?: number;
@@ -67,9 +68,9 @@ export function InfiniteSlider({
   return (
     <div className={`overflow-clip ${className}`}>
       <motion.div ref={ref} className="flex w-max" style={{ x, gap }} {...hover}>
-        {children}
+        {children(false)}
         <div aria-hidden className="contents">
-          {children}
+          {children(true)}
         </div>
       </motion.div>
     </div>

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Cursor } from "@/components/Cursor";
+import { HashLinks } from "@/components/HashLinks";
 import { LANGS, T, isLang } from "@/lib/content";
 import "../globals.css";
 
@@ -33,6 +34,7 @@ export default async function RootLayout({ children, params }: Props & { childre
       <body>
         {children}
         <Cursor />
+        <HashLinks />
       </body>
     </html>
   );

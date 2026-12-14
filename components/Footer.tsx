@@ -8,7 +8,7 @@ export function Footer({ lang }: { lang: Lang }) {
     ["Threads", SOCIAL.threads],
     ["Email", SOCIAL.email && `mailto:${SOCIAL.email}`],
   ];
-  const col = "flex flex-col gap-3 text-sm text-cream/75";
+  const col = "flex flex-col items-start gap-0.5 text-sm text-cream/75";
   return (
     <footer id="contact" className="bg-cocoa px-5 pb-8 pt-12 text-cream md:px-12 md:pt-16">
       <p className="max-w-3xl border-b border-white/10 pb-8 text-sm text-cream/60">{t.note}</p>
@@ -20,7 +20,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className={col}>
           <p className="eyebrow !text-cream/50">{t.presets}</p>
           {PACK_IDS.map((id) => (
-            <Link key={id} href={`/${lang}/${id}`} className="hover:text-cream">
+            <Link key={id} href={`/${lang}/${id}`} className="py-1.5 hover:text-cream">
               {PACKS[id].name}
             </Link>
           ))}
@@ -28,16 +28,16 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className={col}>
           <p className="eyebrow !text-cream/50">{t.help}</p>
           {["how", "faq", "contact"].map((id, i) => (
-            <Link key={id} href={`/${lang}#${id}`} className="hover:text-cream">
+            <a key={id} href={`/${lang}#${id}`} className="py-1.5 hover:text-cream">
               {t.helpLinks[i]}
-            </Link>
+            </a>
           ))}
         </div>
         <div className={col}>
           <p className="eyebrow !text-cream/50">{t.follow}</p>
           {social.map(([label, href]) =>
             href ? (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="hover:text-cream">
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="py-1.5 hover:text-cream">
                 {label}
               </a>
             ) : (

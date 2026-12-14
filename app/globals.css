@@ -7,7 +7,7 @@
   --color-card: #ffffff;
   --color-cocoa: #1e1612;
   --color-cocoa-700: #4a3a31;
-  --color-muted: #8a776b;
+  --color-muted: #75645a;
   --color-line: #e6dacb;
   --color-cream: #fbf8f3;
   --color-cherry: #c2412d;
@@ -88,4 +88,9 @@ body {
       animation-range: entry 0% cover 45%;
     }
   }
+}
+
+/* Lightbox open: keep the page behind it still. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }

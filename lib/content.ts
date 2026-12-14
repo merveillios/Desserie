@@ -9,6 +9,8 @@ export const isPack = (v: string): v is PackId => (PACK_IDS as string[]).include
 // One store and one price per language: ID → Lynk (QRIS), EN → Polar (card).
 export const STORE = { id: "lynk", en: "polar" } as const;
 export const PRICE = { id: "Rp24.900", en: "$4.99" } as const;
+/** Normal price shown struck through while the promo runs. Keep "off" in T[lang].promo in step with it; set both to the real numbers. */
+export const PRICE_WAS = { id: "Rp49.900", en: "$9.99" } as const;
 
 type L = Record<Lang, string>;
 export type Sample = { before: string; after: string; label: L };
@@ -94,11 +96,12 @@ export const T = {
     meta: { title: "Desserie — Preset Lightroom", description: "Tiga pack preset Lightroom untuk foto sehari-hari: Euphoria, Midnight, Fujifilm. Rp24.900 per pack, sekali bayar." },
     nav: { shop: "Toko", gallery: "Galeri", how: "Cara pakai", contact: "Kontak", cta: "Lihat preset", menu: "Menu", lang: "Ganti bahasa" },
     hero: { sub: "Preset Lightroom", cta: "Beli preset" },
-    shop: { eyebrow: "Preset", title: "Pilih rasamu.", sub: "Rp24.900 per pack. Sekali bayar, punya selamanya." },
-    card: { meta: (n: number) => `${n} preset · HP & Laptop`, buy: "Beli", note: "sekali bayar · via Lynk", soon: "Link checkout segera dipasang", open: (name: string) => `Buka halaman ${name}` },
+    promo: { badge: "Promo rilis", off: "Hemat 50%", was: "Harga normal" },
+    shop: { eyebrow: "Preset", title: "Pilih rasamu.", sub: "Sekali bayar, punya selamanya. Harga promo selama masa rilis." },
+    card: { meta: (n: number) => `${n} preset · HP & Laptop`, buy: "Beli", note: "sekali bayar · via Lynk", soon: "Segera", open: (name: string) => `Buka halaman ${name}` },
     view: "Lihat",
     compare: { eyebrow: "Sebelum & sesudah", title: "Geser. Lihat bedanya.", sub: "Sisi kiri foto asli. Sisi kanan setelah satu tap.", before: "Sebelum", after: "Sesudah", slider: "Geser untuk membandingkan", hint: "pilih contoh lain buat ganti fotonya", sample: "Contoh" },
-    gallery: { eyebrow: "Galeri", title: "Dibuat dengan Desserie." },
+    gallery: { eyebrow: "Galeri", title: "Dibuat dengan Desserie.", close: "Tutup", prev: "Foto sebelumnya", next: "Foto berikutnya" },
     how: {
       eyebrow: "Cara pakai",
       title: "Siap dalam dua menit.",
@@ -146,11 +149,12 @@ export const T = {
     meta: { title: "Desserie — Lightroom presets", description: "Three Lightroom preset packs for everyday photos: Euphoria, Midnight, Fujifilm. $4.99 per pack, pay once." },
     nav: { shop: "Shop", gallery: "Gallery", how: "How to use", contact: "Contact", cta: "Shop presets", menu: "Menu", lang: "Change language" },
     hero: { sub: "Lightroom presets", cta: "Buy presets" },
-    shop: { eyebrow: "Presets", title: "Pick your mood.", sub: "$4.99 per pack. Pay once, keep it forever." },
-    card: { meta: (n: number) => `${n} presets · Mobile & Desktop`, buy: "Buy", note: "one-time · via Polar", soon: "Checkout link coming soon", open: (name: string) => `Open the ${name} page` },
+    promo: { badge: "Launch promo", off: "Save 50%", was: "Regular price" },
+    shop: { eyebrow: "Presets", title: "Pick your mood.", sub: "Pay once, keep it forever. Launch price for a limited time." },
+    card: { meta: (n: number) => `${n} presets · Mobile & Desktop`, buy: "Buy", note: "one-time · via Polar", soon: "Soon", open: (name: string) => `Open the ${name} page` },
     view: "View",
     compare: { eyebrow: "Before & after", title: "Drag. See the difference.", sub: "The left side is the original photo. The right side is one tap later.", before: "Before", after: "After", slider: "Drag to compare", hint: "pick another sample to switch the photo", sample: "Sample" },
-    gallery: { eyebrow: "Gallery", title: "Made with Desserie." },
+    gallery: { eyebrow: "Gallery", title: "Made with Desserie.", close: "Close", prev: "Previous photo", next: "Next photo" },
     how: {
       eyebrow: "How to use",
       title: "Ready in two minutes.",

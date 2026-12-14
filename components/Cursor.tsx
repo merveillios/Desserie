@@ -18,7 +18,7 @@ export function Cursor() {
       y.set(e.clientY);
       const el = (e.target as Element | null)?.closest?.("[data-cursor]");
       // Hide the bubble over real controls so buttons stay obvious.
-      const onControl = (e.target as Element | null)?.closest?.("a:not([data-cursor]), button, [role=link]");
+      const onControl = (e.target as Element | null)?.closest?.("a:not([data-cursor]), button:not([data-cursor]), [role=link]");
       setLabel(el && !onControl ? el.getAttribute("data-cursor") : null);
     };
     window.addEventListener("pointermove", move, { passive: true });
