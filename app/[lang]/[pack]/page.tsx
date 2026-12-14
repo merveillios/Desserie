@@ -139,7 +139,7 @@ export default async function PackPage({ params }: Props) {
                   <Photo name={PACKS[oid].cover} color={PACKS[oid].color} alt={PACKS[oid].name} className="absolute inset-0" />
                   <Link href={`/${lang}/${oid}`} data-cursor={t.view} aria-label={t.card.open(PACKS[oid].name)} className="absolute inset-0" />
                   <span className="pointer-events-none absolute left-3 top-3 z-10 md:left-5 md:top-5"><Badge lang={lang} /></span>
-                  <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 md:inset-x-6 md:bottom-6 [&>*]:pointer-events-auto">
+                  <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 md:inset-x-6 md:bottom-6">
                     <PackCard pack={PACKS[oid]} lang={lang} />
                   </div>
                 </Tilt>

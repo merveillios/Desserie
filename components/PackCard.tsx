@@ -4,7 +4,7 @@ import { PRICE, PRICE_WAS, STORE, T, type Lang, type Pack } from "@/lib/content"
 export function BuyButton({ pack, lang, className = "" }: { pack: Pack; lang: Lang; className?: string }) {
   const t = T[lang].card;
   const href = checkoutUrl(STORE[lang], pack.id);
-  const base = `group inline-flex h-11 shrink-0 items-center justify-between gap-2.5 rounded-full bg-cherry pl-4 pr-1.5 text-sm font-medium text-cream ${className}`;
+  const base = `pointer-events-auto group inline-flex h-11 shrink-0 items-center justify-between gap-2.5 rounded-full bg-cherry pl-4 pr-1.5 text-sm font-medium text-cream ${className}`;
   const arrow = (
     <span aria-hidden className="grid size-8 place-items-center rounded-full bg-cream text-cocoa transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
       ↗
