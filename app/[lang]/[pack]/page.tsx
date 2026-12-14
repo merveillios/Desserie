@@ -55,13 +55,16 @@ export default async function PackPage({ params }: Props) {
                 {t.card.meta(pack.presets.length)}
               </span>
             </div>
-            {/* Laptop: glass panel over a blurred copy of the cover, so it matches the cards elsewhere. */}
-            <div className="relative overflow-clip rounded-[24px] border border-line bg-card text-cocoa md:rounded-[32px] md:border-0 md:bg-transparent md:p-3">
-              <Photo name={pack.cover} color={pack.color} className="absolute inset-0 hidden scale-125 blur-2xl md:block" />
-              <div className="relative flex h-full flex-col p-5 md:glass md:rounded-[24px] md:p-7">
-              <h2 className="font-serif text-[30px] leading-[1.05] tracking-[-0.01em] md:text-[34px]">{pack.mood.title[lang]}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-cocoa-700">{pack.mood.body[lang]}</p>
-              <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-line pt-5 md:border-cocoa/10">
+            {/* One glass card on every screen size; the description folds like the FAQ so the card stays short. */}
+            <div className="glass flex flex-col rounded-[24px] p-5 text-cocoa md:rounded-[32px] md:p-7">
+              <details className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                  <h2 className="font-serif text-[28px] leading-[1.05] tracking-[-0.01em] md:text-[32px]">{pack.mood.title[lang]}</h2>
+                  <span aria-hidden className="text-2xl font-light text-cherry transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-2 text-[15px] leading-relaxed text-cocoa-700">{pack.mood.body[lang]}</p>
+              </details>
+              <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-cocoa/10 pt-5">
                 {p.specs(pack.presets.length).map(([k, v]) => (
                   <div key={k}>
                     <dt className="text-[15px] font-semibold leading-snug">{k}</dt>
@@ -69,7 +72,7 @@ export default async function PackPage({ params }: Props) {
                   </div>
                 ))}
               </dl>
-              <div className="mt-5 border-t border-line pt-5 md:mt-auto md:border-cocoa/10">
+              <div className="mt-5 border-t border-cocoa/10 pt-5 md:mt-auto">
                 <Price lang={lang} big />
                 <p className="mt-1 text-[13px] text-cocoa-700">{t.card.note}</p>
                 <div className="mt-4 flex gap-2">
@@ -78,7 +81,6 @@ export default async function PackPage({ params }: Props) {
                   </a>
                   <BuyButton pack={pack} lang={lang} className="flex-1" />
                 </div>
-              </div>
               </div>
             </div>
           </div>
