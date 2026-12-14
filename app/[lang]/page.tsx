@@ -36,9 +36,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
           <div className="absolute inset-0 bg-cocoa/70" />
           <div className="relative flex flex-col items-center px-5 pt-10 text-center">
-            <p className="glass-dark mb-5 rounded-full px-4 py-1.5 text-[13px] font-medium text-cream">
-              {t.promo.badge} · {t.promo.off}
-            </p>
             <h1 className="font-serif text-[clamp(76px,15vw,200px)] leading-[0.9] tracking-[-0.03em]">Desserie</h1>
             <p className="mt-2 font-serif text-[clamp(22px,2.4vw,36px)] italic">{t.hero.sub}</p>
             <a href={`/${lang}#shop`} className="glass mt-7 inline-flex h-12 md:mt-10 items-center gap-2 rounded-full px-7 text-[15px] font-medium text-cocoa transition-transform hover:-translate-y-0.5">
