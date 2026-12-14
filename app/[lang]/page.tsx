@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { HowTo } from "@/components/HowTo";
 import { Nav } from "@/components/Nav";
-import { PackCard } from "@/components/PackCard";
+import { Badge, PackCard } from "@/components/PackCard";
 import { Photo, photoSrc } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { Tilt } from "@/components/Tilt";
@@ -59,6 +59,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                   <Tilt className={`relative h-[380px] overflow-clip rounded-[24px] md:rounded-[32px] ${i === 0 ? "md:h-[540px]" : "md:h-[260px]"}`}>
                     <Photo name={pack.cover} color={pack.color} alt={pack.name} className="absolute inset-0" />
                     <Link href={`/${lang}/${id}`} data-cursor={t.view} aria-label={t.card.open(pack.name)} className="absolute inset-0" />
+                    <span className="pointer-events-none absolute left-3 top-3 z-10 md:left-5 md:top-5"><Badge lang={lang} /></span>
                     <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 md:inset-x-6 md:bottom-6 [&>*]:pointer-events-auto">
                       <PackCard pack={pack} lang={lang} />
                     </div>

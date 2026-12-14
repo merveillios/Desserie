@@ -43,32 +43,29 @@ export function Price({ lang, dark = false, big = false }: { lang: Lang; dark?: 
   );
 }
 
-const Badge = ({ lang }: { lang: Lang }) => (
-  <span className="shrink-0 rounded-full bg-cherry px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-cream">{T[lang].promo.off}</span>
+export const Badge = ({ lang }: { lang: Lang }) => (
+  <span className="shrink-0 rounded-full bg-cherry px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-cream shadow-[0_4px_14px_rgba(0,0,0,0.18)]">{T[lang].promo.off}</span>
 );
 
-/** Glass card on a pack photo: meta + saving badge, name, then price beside Buy. */
+/** Glass card on a pack photo: meta, name + price, Buy on the right. The saving badge sits on the photo corner (see Badge). */
 export function PackCard({ pack, lang }: { pack: Pack; lang: Lang }) {
   const t = T[lang];
   const dark = pack.tone === "dark";
   const soft = dark ? "text-cream/70" : "text-cocoa-700";
   return (
-    <div className={`${dark ? "glass-dark text-cream" : "glass text-cocoa"} relative z-10 w-full max-w-[320px] rounded-[20px] p-4 md:p-5`}>
-      <div className="flex items-center justify-between gap-2">
-        <p className={`font-mono text-[11px] uppercase tracking-[0.08em] ${soft}`}>{t.card.meta(pack.presets.length)}</p>
-        <Badge lang={lang} />
-      </div>
-      <h3 className="mt-2 font-serif text-[32px] leading-none md:text-[36px]">{pack.name}</h3>
-      <div className="mt-3 flex items-end justify-between gap-3">
-        <p className="flex flex-col leading-tight">
-          <s className={`text-[13px] ${soft}`}>
+    <div className={`${dark ? "glass-dark text-cream" : "glass text-cocoa"} relative z-10 flex w-full max-w-[300px] items-center justify-between gap-3 rounded-[18px] px-4 py-3 md:px-5 md:py-4`}>
+      <div className="min-w-0">
+        <p className={`font-mono text-[10px] uppercase tracking-[0.08em] ${soft}`}>{t.card.meta(pack.presets.length).split(" · ")[0]}</p>
+        <h3 className="mt-1 font-serif text-[28px] leading-none md:text-[32px]">{pack.name}</h3>
+        <p className="mt-1.5 flex items-baseline gap-1.5 whitespace-nowrap">
+          <span className="text-base font-semibold tracking-tight">{PRICE[lang]}</span>
+          <s className={`text-xs ${soft}`}>
             <span className="sr-only">{t.promo.was} </span>
             {PRICE_WAS[lang]}
           </s>
-          <span className="text-lg font-semibold tracking-tight">{PRICE[lang]}</span>
         </p>
-        <BuyButton pack={pack} lang={lang} />
       </div>
+      <BuyButton pack={pack} lang={lang} />
     </div>
   );
 }

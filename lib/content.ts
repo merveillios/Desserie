@@ -10,7 +10,7 @@ export const isPack = (v: string): v is PackId => (PACK_IDS as string[]).include
 export const STORE = { id: "lynk", en: "polar" } as const;
 export const PRICE = { id: "Rp24.900", en: "$4.99" } as const;
 /** Normal price shown struck through while the promo runs. Keep "off" in T[lang].promo in step with it; set both to the real numbers. */
-export const PRICE_WAS = { id: "Rp49.900", en: "$9.99" } as const;
+export const PRICE_WAS = { id: "Rp56.900", en: "$11.39" } as const;
 
 type L = Record<Lang, string>;
 export type Sample = { before: string; after: string; label: L };
@@ -96,7 +96,7 @@ export const T = {
     meta: { title: "Desserie — Preset Lightroom", description: "Tiga pack preset Lightroom untuk foto sehari-hari: Euphoria, Midnight, Fujifilm. Rp24.900 per pack, sekali bayar." },
     nav: { shop: "Toko", gallery: "Galeri", how: "Cara pakai", contact: "Kontak", cta: "Lihat preset", menu: "Menu", lang: "Ganti bahasa" },
     hero: { sub: "Preset Lightroom", cta: "Beli preset" },
-    promo: { badge: "Promo rilis", off: "Hemat 50%", was: "Harga normal" },
+    promo: { badge: "Promo rilis", off: "Hemat 56%", was: "Harga normal" },
     shop: { eyebrow: "Preset", title: "Pilih rasamu.", sub: "Sekali bayar, punya selamanya. Harga promo selama masa rilis." },
     card: { meta: (n: number) => `${n} preset · HP & Laptop`, buy: "Beli", note: "sekali bayar · via Lynk", soon: "Link checkout segera dipasang", open: (name: string) => `Buka halaman ${name}` },
     view: "Lihat",
@@ -149,7 +149,7 @@ export const T = {
     meta: { title: "Desserie — Lightroom presets", description: "Three Lightroom preset packs for everyday photos: Euphoria, Midnight, Fujifilm. $4.99 per pack, pay once." },
     nav: { shop: "Shop", gallery: "Gallery", how: "How to use", contact: "Contact", cta: "Shop presets", menu: "Menu", lang: "Change language" },
     hero: { sub: "Lightroom presets", cta: "Buy presets" },
-    promo: { badge: "Launch promo", off: "Save 50%", was: "Regular price" },
+    promo: { badge: "Launch promo", off: "Save 56%", was: "Regular price" },
     shop: { eyebrow: "Presets", title: "Pick your mood.", sub: "Pay once, keep it forever. Launch price for a limited time." },
     card: { meta: (n: number) => `${n} presets · Mobile & Desktop`, buy: "Buy", note: "one-time · via Polar", soon: "Checkout link coming soon", open: (name: string) => `Open the ${name} page` },
     view: "View",

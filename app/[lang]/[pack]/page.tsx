@@ -5,7 +5,7 @@ import { Compare } from "@/components/Compare";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { Nav } from "@/components/Nav";
-import { BuyButton, PackCard, Price } from "@/components/PackCard";
+import { Badge, BuyButton, PackCard, Price } from "@/components/PackCard";
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
@@ -127,6 +127,7 @@ export default async function PackPage({ params }: Props) {
                 <Tilt className="relative h-[340px] overflow-clip rounded-[24px] md:h-[360px] md:rounded-[32px]">
                   <Photo name={PACKS[oid].cover} color={PACKS[oid].color} alt={PACKS[oid].name} className="absolute inset-0" />
                   <Link href={`/${lang}/${oid}`} data-cursor={t.view} aria-label={t.card.open(PACKS[oid].name)} className="absolute inset-0" />
+                  <span className="pointer-events-none absolute left-3 top-3 z-10 md:left-5 md:top-5"><Badge lang={lang} /></span>
                   <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 md:inset-x-6 md:bottom-6 [&>*]:pointer-events-auto">
                     <PackCard pack={PACKS[oid]} lang={lang} />
                   </div>
