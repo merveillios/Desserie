@@ -23,7 +23,8 @@ export type Pack = {
   tone: "light" | "dark";
   cover: string;
   tagline: L;
-  blurb: L;
+  /** Pack-page description: a short headline and a paragraph. */
+  mood: { title: L; body: L };
   presets: string[];
   samples: Sample[];
 };
@@ -36,7 +37,13 @@ export const PACKS: Record<PackId, Pack> = {
     tone: "light",
     cover: "e1-base",
     tagline: { id: "Pink dreamy. Kulit peach. Kabut lembut.", en: "Dreamy pinks. Peachy skin. Soft haze." },
-    blurb: { id: "Pink dreamy, kulit peach, kabut lembut.", en: "Dreamy pinks, peachy skin, soft haze." },
+    mood: {
+      title: { id: "Lembut, hangat & dreamy.", en: "Soft, warm & dreamy." },
+      body: {
+        id: "Pink tipis, kulit peach, dan kabut halus bikin foto kafe, potret, dan sore hari terasa hangat. Sebelas variasi: lebih terang, lebih kuat, hangat, sampai khusus kulit dan langit.",
+        en: "Faint pinks, peachy skin and a gentle haze make cafés, portraits and late afternoons feel warm. Eleven variations: lighter, stronger, warmer, plus ones made for skin and sky.",
+      },
+    },
     presets: ["Euphoria", "Euphoria Light", "Euphoria Strong", "Euphoria Warm", "Euphoria Warm Dark", "Euphoria Skin", "Euphoria Warm Skin", "Euphoria Honey", "Euphoria Teal Sky", "Euphoria Indoor", "Euphoria Faded"],
     samples: [
       { before: "e2-before", after: "e2-after", label: { id: "Jalan · Sore", en: "Street · Dusk" } },
@@ -50,7 +57,13 @@ export const PACKS: Record<PackId, Pack> = {
     tone: "dark",
     cover: "m1-base",
     tagline: { id: "Biru pekat. Merah cherry. Hitam bersih.", en: "Deep blues. Cherry reds. Clean blacks." },
-    blurb: { id: "Biru pekat, merah cherry, hitam bersih.", en: "Deep blues, cherry reds, clean blacks." },
+    mood: {
+      title: { id: "Pekat, tajam & berani.", en: "Deep, crisp & bold." },
+      body: {
+        id: "Biru dalam, merah cherry, dan hitam yang bersih bikin jalanan malam dan lampu kota tampil dramatis. Sepuluh variasi: lebih terang, lebih kuat, merah, rose, sampai hitam-putih.",
+        en: "Deep blues, cherry reds and clean blacks make night streets and city lights look dramatic. Ten variations: lighter, stronger, red, rose and a black-and-white one.",
+      },
+    },
     presets: ["Midnight", "Midnight Light", "Midnight Medium", "Midnight Strong", "Midnight Red", "Midnight Light Red", "Midnight Warm Skin", "Midnight Rose", "Midnight Cherry", "Midnight Mono"],
     samples: [
       { before: "m2-before", after: "m2-cherry", label: { id: "Kafe · Sore", en: "Café · Afternoon" } },
@@ -64,7 +77,13 @@ export const PACKS: Record<PackId, Pack> = {
     tone: "light",
     cover: "f1-base",
     tagline: { id: "Hijau lembut. Kontras halus. Kulit tenang.", en: "Soft greens. Gentle contrast. Calm skin." },
-    blurb: { id: "Hijau lembut, kontras halus, kulit tenang.", en: "Soft greens, gentle contrast, calm skin." },
+    mood: {
+      title: { id: "Kalem, natural & berasa film.", en: "Calm, natural & filmic." },
+      body: {
+        id: "Hijau lembut, kontras halus, dan kulit yang tenang memberi nuansa kamera film untuk jalan-jalan dan keseharian. Sepuluh variasi: hangat, dingin, hijau, indoor, pudar, sampai hitam-putih.",
+        en: "Soft greens, gentle contrast and calm skin give everyday walks a film-camera feel. Ten variations: warm, cool, green, indoor, faded and black-and-white.",
+      },
+    },
     presets: ["Fujifilm Classic", "Fujifilm Light", "Fujifilm Strong", "Fujifilm Warm", "Fujifilm Cool", "Fujifilm Skin", "Fujifilm Green", "Fujifilm Indoor", "Fujifilm Faded", "Fujifilm Acros Mono"],
     samples: [
       { before: "f2-before", after: "f2-classic", label: { id: "Kamar · Pagi", en: "Room · Morning" } },
