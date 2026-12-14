@@ -47,22 +47,25 @@ export default async function PackPage({ params }: Props) {
             <h1 className="mt-3 font-serif text-[clamp(60px,10vw,120px)] leading-[0.9] tracking-[-0.03em]">{pack.name}</h1>
             <p className="mt-3 text-base text-cocoa-700 md:text-lg">{pack.tagline[lang]}</p>
           </div>
-          {/* Photo and details side by side (stacked on phones) so the photo is never covered; the photo row height follows the details card. */}
-          <div className="mx-auto grid max-w-[1040px] gap-3 md:grid-cols-2 md:gap-5">
-            <div className="relative aspect-[4/5] overflow-clip rounded-[24px] md:aspect-auto md:min-h-[480px] md:rounded-[32px]">
+          {/* One product card: photo and details together (side by side on laptop, stacked on phones). */}
+          <div className="glass mx-auto grid max-w-[1040px] gap-4 rounded-[28px] p-2.5 md:grid-cols-2 md:gap-6 md:rounded-[36px] md:p-3.5">
+            <div className="relative aspect-[4/5] overflow-clip rounded-[20px] md:aspect-auto md:min-h-[440px] md:rounded-[26px]">
               <Photo name={pack.cover} color={pack.color} alt={pack.name} eager className="absolute inset-0" />
               <span className="glass absolute left-3 top-3 rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-cocoa md:left-5 md:top-5">
                 {t.card.meta(pack.presets.length)}
               </span>
             </div>
-            {/* One glass card on every screen size; the description folds like the FAQ so the card stays short. */}
-            <div className="glass flex flex-col rounded-[24px] p-5 text-cocoa md:rounded-[32px] md:p-7">
-              <details className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                  <h2 className="font-serif text-[28px] leading-[1.05] tracking-[-0.01em] md:text-[32px]">{pack.mood.title[lang]}</h2>
-                  <span aria-hidden className="text-2xl font-light text-cherry transition-transform group-open:rotate-45">+</span>
+            <div className="flex flex-col px-2.5 pb-2.5 text-cocoa md:py-4 md:pl-0 md:pr-4">
+              <h2 className="font-serif text-[28px] leading-[1.05] tracking-[-0.01em] md:text-[32px]">{pack.mood.title[lang]}</h2>
+              {/* Marketplace-style description: two lines, tap to show all (CSS only). */}
+              <details className="group mt-2">
+                <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  <p className="line-clamp-2 text-[15px] leading-relaxed text-cocoa-700 group-open:line-clamp-none">{pack.mood.body[lang]}</p>
+                  <span className="mt-1 inline-block text-sm font-semibold text-cherry">
+                    <span className="group-open:hidden">{p.more}</span>
+                    <span className="hidden group-open:inline">{p.less}</span>
+                  </span>
                 </summary>
-                <p className="mt-2 text-[15px] leading-relaxed text-cocoa-700">{pack.mood.body[lang]}</p>
               </details>
               <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-cocoa/10 pt-5">
                 {p.specs(pack.presets.length).map(([k, v]) => (
