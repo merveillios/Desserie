@@ -41,13 +41,13 @@ export default async function PackPage({ params }: Props) {
       <Nav lang={lang} alt={`/${lang === "id" ? "en" : "id"}/${id}`} />
       <main>
         {/* Hero */}
-        <section className="px-5 pb-24 pt-32 md:px-12 md:pb-36 md:pt-40">
+        <section className="px-5 pb-16 pt-28 md:px-12 md:pb-28 md:pt-36">
           <div className="mb-12 flex flex-col items-center text-center">
             <p className="eyebrow">{p.eyebrow}</p>
-            <h1 className="mt-4 font-serif text-[clamp(88px,13vw,168px)] leading-[0.9] tracking-[-0.03em]">{pack.name}</h1>
+            <h1 className="mt-4 font-serif text-[clamp(72px,11vw,136px)] leading-[0.9] tracking-[-0.03em]">{pack.name}</h1>
             <p className="mt-4 text-lg text-cocoa-700 md:text-xl">{pack.tagline[lang]}</p>
           </div>
-          <div className="relative mx-auto flex min-h-[640px] max-w-[1344px] items-end justify-end overflow-hidden rounded-[28px] p-2.5 md:h-[760px] md:rounded-[36px] md:p-6">
+          <div className="relative mx-auto flex min-h-[560px] max-w-[1120px] items-end justify-end overflow-hidden rounded-[24px] p-2.5 md:h-[580px] md:rounded-[32px] md:p-6">
             <Photo name={pack.cover} color={pack.color} alt={pack.name} eager className="absolute inset-0" />
             <div className="glass relative w-full rounded-[22px] p-6 text-cocoa md:max-w-[540px] md:rounded-[28px] md:p-8">
               <dl className="divide-y divide-white/70">
@@ -75,15 +75,15 @@ export default async function PackPage({ params }: Props) {
         </section>
 
         {/* Before / after */}
-        <section id="examples" className="bg-surface px-5 py-24 md:px-12 md:py-36">
+        <section id="examples" className="bg-surface px-5 py-16 md:px-12 md:py-28">
           <SectionTitle eyebrow={t.compare.eyebrow} title={p.baTitle} sub={p.baSub} />
-          <Reveal className="mx-auto max-w-[1344px]">
+          <Reveal className="mx-auto max-w-[960px]">
             <Compare packs={comparePacks(lang, [id])} labels={t.compare} />
           </Reveal>
         </section>
 
         {/* What's inside */}
-        <section className="mx-auto grid max-w-[1344px] gap-12 px-5 py-24 md:grid-cols-[440px_1fr] md:px-12 md:py-36">
+        <section className="mx-auto grid max-w-[1120px] gap-10 px-5 py-24 md:grid-cols-[440px_1fr] md:px-12 md:py-36">
           <Reveal>
             <p className="eyebrow">{p.inside}</p>
             <h2 className="mt-4 font-serif text-[44px] leading-[1.02] md:text-[72px]">
@@ -107,20 +107,20 @@ export default async function PackPage({ params }: Props) {
         </section>
 
         {/* Gallery */}
-        <section className="bg-surface py-24 md:py-36">
+        <section className="bg-surface py-16 md:py-28">
           <div className="px-5 md:px-12">
             <SectionTitle eyebrow={t.gallery.eyebrow} title={p.galleryTitle(pack.name)} center={false} />
           </div>
-          <Gallery shots={galleryShots([id])} labels={{ prev: t.gallery.prev, next: t.gallery.next, view: t.view }} />
+          <Gallery shots={galleryShots([id])} labels={{ ...t.gallery, view: t.view }} />
         </section>
 
         {/* Other packs */}
-        <section className="px-5 py-24 md:px-12 md:py-36">
+        <section className="px-5 py-16 md:px-12 md:py-28">
           <SectionTitle title={p.others} />
-          <div className="mx-auto grid max-w-[1344px] gap-5 md:grid-cols-2 md:gap-6">
+          <div className="mx-auto grid max-w-[1120px] gap-4 md:grid-cols-2 md:gap-5">
             {others.map((oid) => (
               <Reveal key={oid}>
-                <Tilt className="relative h-[500px] overflow-hidden rounded-[28px] md:h-[520px] md:rounded-[36px]">
+                <Tilt className="relative h-[380px] overflow-hidden rounded-[24px] md:h-[400px] md:rounded-[32px]">
                   <Photo name={PACKS[oid].cover} color={PACKS[oid].color} alt={PACKS[oid].name} className="absolute inset-0" />
                   <Link href={`/${lang}/${oid}`} data-cursor={t.view} aria-label={t.card.open(PACKS[oid].name)} className="absolute inset-0" />
                   <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 md:inset-x-6 md:bottom-6 [&>*]:pointer-events-auto">

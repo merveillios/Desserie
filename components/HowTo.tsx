@@ -19,14 +19,14 @@ export function HowTo({ tabs, steps, photo }: { tabs: string[]; steps: [string, 
           </button>
         ))}
       </div>
-      <div className="relative overflow-hidden rounded-[26px] bg-[#c9b8a4] px-3 pb-3 pt-[170px] md:rounded-[36px] md:p-14">
+      <div className="relative overflow-hidden rounded-[26px] bg-[#c9b8a4] px-3 pb-3 pt-[120px] md:rounded-[32px] md:p-12">
         {photo && <img src={photo} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
-        <ol role="tabpanel" className="glass relative grid rounded-[20px] md:grid-cols-4 md:rounded-[28px]">
+        <ol role="tabpanel" className="glass relative grid grid-cols-2 rounded-[20px] md:grid-cols-4 md:rounded-[28px]">
           {steps.map(([title, text], i) => (
-            <li key={title} className="border-white/60 px-5 py-5 max-md:border-t max-md:first:border-t-0 md:border-l md:px-9 md:py-10 md:first:border-l-0">
-              <span className="font-serif text-4xl text-cherry md:text-5xl">{i + 1}</span>
+            <li key={title} className="border-white/60 px-4 py-5 max-md:even:border-l max-md:[&:nth-child(n+3)]:border-t md:border-l md:px-8 md:py-9 md:first:border-l-0">
+              <span className="font-serif text-3xl text-cherry md:text-5xl">{i + 1}</span>
               <h3 className="mt-2 font-medium md:mt-4">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-cocoa-700">{text[tab]}</p>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-cocoa-700 md:text-sm">{text[tab]}</p>
             </li>
           ))}
         </ol>

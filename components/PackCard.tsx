@@ -12,7 +12,7 @@ export function BuyButton({ pack, lang, className = "" }: { pack: Pack; lang: La
       </span>
     </>
   );
-  const base = `group inline-flex h-12 min-w-[124px] shrink-0 items-center justify-between gap-3 rounded-full bg-cherry pl-4 pr-1.5 text-[15px] font-medium text-cream ${className}`;
+  const base = `group inline-flex h-12 shrink-0 md:min-w-[124px] items-center justify-between gap-3 rounded-full bg-cherry pl-4 pr-1.5 text-[15px] font-medium text-cream ${className}`;
 
   if (!href) {
     return (
@@ -41,7 +41,7 @@ export function PackCard({ pack, lang, compact = false }: { pack: Pack; lang: La
       </div>
       <p className="mt-2 flex items-baseline gap-2">
         <span className="text-[22px] font-semibold tracking-tight">{PRICE[lang]}</span>
-        <span className={`text-sm ${dark ? "text-cream/70" : "text-muted"}`}>{t.note}</span>
+        <span className={`text-[13px] md:text-sm ${dark ? "text-cream/70" : "text-muted"}`}>{t.note}</span>
       </p>
     </div>
   );

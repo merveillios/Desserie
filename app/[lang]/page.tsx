@@ -28,7 +28,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Nav lang={lang} alt={`/${other}`} />
       <main>
         {/* Hero: full-bleed strip, cocoa overlay, wordmark */}
-        <section className="relative grid h-[min(100svh,920px)] min-h-[620px] place-items-center overflow-hidden text-cream">
+        <section className="relative grid h-[min(88svh,760px)] min-h-[540px] place-items-center overflow-hidden text-cream">
           <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 md:grid-cols-4 md:grid-rows-1">
             {HERO_PHOTOS.map((p, i) => (
               <Photo key={p} name={p} color={neutral} eager={i < 2} className="h-full" />
@@ -36,8 +36,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
           <div className="absolute inset-0 bg-cocoa/70" />
           <div className="relative flex flex-col items-center px-5 pt-10 text-center">
-            <h1 className="font-serif text-[clamp(96px,18vw,260px)] leading-[0.9] tracking-[-0.03em]">Desserie</h1>
-            <p className="mt-2 font-serif text-[clamp(24px,3vw,44px)] italic">{t.hero.sub}</p>
+            <h1 className="font-serif text-[clamp(84px,15vw,200px)] leading-[0.9] tracking-[-0.03em]">Desserie</h1>
+            <p className="mt-2 font-serif text-[clamp(22px,2.4vw,36px)] italic">{t.hero.sub}</p>
             <Link href={`/${lang}#shop`} className="glass mt-10 inline-flex h-12 items-center gap-2 rounded-full px-7 text-[15px] font-medium text-cocoa transition-transform hover:-translate-y-0.5">
               {t.hero.cta} <span aria-hidden>→</span>
             </Link>
@@ -45,56 +45,58 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </section>
 
         {/* Shop: bento with glass cards */}
-        <section id="shop" className="px-5 py-24 md:px-12 md:py-36">
+        <section id="shop" className="px-5 py-16 md:px-12 md:py-28">
           <SectionTitle eyebrow={t.shop.eyebrow} title={t.shop.title} sub={t.shop.sub} />
-          <div className="mx-auto grid max-w-[1344px] gap-5 md:grid-cols-2 md:grid-rows-2 md:gap-6">
+          <Reveal>
+          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 md:mx-auto md:grid md:max-w-[1120px] md:grid-cols-2 md:grid-rows-2 md:gap-5 md:overflow-visible md:px-0">
             {PACK_IDS.map((id, i) => {
               const pack = PACKS[id];
               return (
-                <Reveal key={id} delay={i * 0.08} className={i === 0 ? "md:row-span-2" : ""}>
-                  <Tilt className={`relative h-[500px] overflow-hidden rounded-[28px] md:rounded-[36px] ${i === 0 ? "md:h-[820px]" : "md:h-[398px]"}`}>
+                <div key={id} className={`w-[84%] shrink-0 snap-center md:w-auto ${i === 0 ? "md:row-span-2" : ""}`}>
+                  <Tilt className={`relative h-[420px] overflow-hidden rounded-[24px] md:rounded-[32px] ${i === 0 ? "md:h-[600px]" : "md:h-[290px]"}`}>
                     <Photo name={pack.cover} color={pack.color} alt={pack.name} className="absolute inset-0" />
                     <Link href={`/${lang}/${id}`} data-cursor={t.view} aria-label={t.card.open(pack.name)} className="absolute inset-0" />
                     <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 md:inset-x-6 md:bottom-6 [&>*]:pointer-events-auto">
                       <PackCard pack={pack} lang={lang} compact />
                     </div>
                   </Tilt>
-                </Reveal>
+                </div>
               );
             })}
           </div>
+          </Reveal>
         </section>
 
         {/* Before / after */}
-        <section className="bg-surface px-5 py-24 md:px-12 md:py-36">
+        <section className="bg-surface px-5 py-16 md:px-12 md:py-28">
           <SectionTitle eyebrow={t.compare.eyebrow} title={t.compare.title} sub={t.compare.sub} />
-          <Reveal className="mx-auto max-w-[1344px]">
+          <Reveal className="mx-auto max-w-[960px]">
             <Compare packs={comparePacks(lang, PACK_IDS)} labels={t.compare} />
           </Reveal>
         </section>
 
         {/* Gallery */}
-        <section id="gallery" className="py-24 md:py-36">
+        <section id="gallery" className="py-16 md:py-28">
           <div className="px-5 md:px-12">
             <SectionTitle eyebrow={t.gallery.eyebrow} title={t.gallery.title} center={false} />
           </div>
           <Gallery
             shots={galleryShots(PACK_IDS)}
             filters={[["all", t.gallery.all], ...PACK_IDS.map((id): [string, string] => [id, PACKS[id].name])]}
-            labels={{ prev: t.gallery.prev, next: t.gallery.next, view: t.view }}
+            labels={{ ...t.gallery, view: t.view }}
           />
         </section>
 
         {/* How to */}
-        <section id="how" className="bg-surface px-5 py-24 md:px-12 md:py-36">
+        <section id="how" className="bg-surface px-5 py-16 md:px-12 md:py-28">
           <SectionTitle eyebrow={t.how.eyebrow} title={t.how.title} />
-          <Reveal className="mx-auto max-w-[1344px]">
+          <Reveal className="mx-auto max-w-[1120px]">
             <HowTo tabs={t.how.tabs} steps={t.how.steps} photo={photoSrc("f2-classic")} />
           </Reveal>
         </section>
 
         {/* FAQ: native details, no JS */}
-        <section id="faq" className="px-5 py-24 md:py-36">
+        <section id="faq" className="px-5 py-16 md:py-28">
           <SectionTitle title={t.faq.title} />
           <div className="mx-auto max-w-[760px] divide-y divide-line border-y border-line">
             {t.faq.items.map(([q, a], i) => (
@@ -112,15 +114,15 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </section>
 
         {/* Closing CTA */}
-        <section className="px-5 pb-24 md:px-12 md:pb-36">
-          <Reveal className="relative mx-auto grid h-[560px] max-w-[1344px] place-items-center overflow-hidden rounded-[28px] md:rounded-[36px]">
+        <section className="px-5 pb-16 md:px-12 md:pb-28">
+          <Reveal className="relative mx-auto grid h-[440px] max-w-[1120px] place-items-center overflow-hidden rounded-[24px] md:h-[480px] md:rounded-[32px]">
             <div className="absolute inset-0 grid grid-cols-3">
               {CTA_PHOTOS.map((p) => (
                 <Photo key={p} name={p} color={neutral} className="h-full" />
               ))}
             </div>
-            <div className="glass relative mx-5 flex max-w-[510px] flex-col items-center rounded-[32px] px-8 py-12 text-center md:px-16">
-              <h2 className="font-serif text-5xl leading-none md:text-[80px]">
+            <div className="glass relative mx-5 flex max-w-[510px] flex-col items-center rounded-[28px] px-7 py-10 text-center md:px-14">
+              <h2 className="font-serif text-[44px] leading-none md:text-[64px]">
                 {t.cta.title.map((l) => (
                   <span key={l} className="block">
                     {l}
