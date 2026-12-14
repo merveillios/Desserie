@@ -38,24 +38,36 @@ export function Price({ lang, dark = false, big = false }: { lang: Lang; dark?: 
         <span className="sr-only">{t.was} </span>
         {PRICE_WAS[lang]}
       </s>
-      <span className="rounded-full bg-cherry px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-cream">{t.off}</span>
+      <Badge lang={lang} />
     </span>
   );
 }
 
-/** Glass card that sits on a pack photo: meta, name + Buy, price line. */
+const Badge = ({ lang }: { lang: Lang }) => (
+  <span className="shrink-0 rounded-full bg-cherry px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-cream">{T[lang].promo.off}</span>
+);
+
+/** Glass card on a pack photo: meta + saving badge, name, then price beside Buy. */
 export function PackCard({ pack, lang }: { pack: Pack; lang: Lang }) {
-  const t = T[lang].card;
+  const t = T[lang];
   const dark = pack.tone === "dark";
+  const soft = dark ? "text-cream/70" : "text-cocoa-700";
   return (
-    <div className={`${dark ? "glass-dark text-cream" : "glass text-cocoa"} relative z-10 w-full max-w-[320px] rounded-[18px] px-4 py-3.5 md:px-5 md:py-4`}>
-      <p className={`font-mono text-[11px] uppercase tracking-[0.08em] ${dark ? "text-cream/75" : "text-cocoa-700"}`}>{t.meta(pack.presets.length)}</p>
-      <div className="mt-1.5 flex items-center justify-between gap-3">
-        <h3 className="font-serif text-[30px] leading-none md:text-[34px]">{pack.name}</h3>
-        <BuyButton pack={pack} lang={lang} />
+    <div className={`${dark ? "glass-dark text-cream" : "glass text-cocoa"} relative z-10 w-full max-w-[320px] rounded-[20px] p-4 md:p-5`}>
+      <div className="flex items-center justify-between gap-2">
+        <p className={`font-mono text-[11px] uppercase tracking-[0.08em] ${soft}`}>{t.card.meta(pack.presets.length)}</p>
+        <Badge lang={lang} />
       </div>
-      <div className="mt-2">
-        <Price lang={lang} dark={dark} />
+      <h3 className="mt-2 font-serif text-[32px] leading-none md:text-[36px]">{pack.name}</h3>
+      <div className="mt-3 flex items-end justify-between gap-3">
+        <p className="flex flex-col leading-tight">
+          <s className={`text-[13px] ${soft}`}>
+            <span className="sr-only">{t.promo.was} </span>
+            {PRICE_WAS[lang]}
+          </s>
+          <span className="text-lg font-semibold tracking-tight">{PRICE[lang]}</span>
+        </p>
+        <BuyButton pack={pack} lang={lang} />
       </div>
     </div>
   );
