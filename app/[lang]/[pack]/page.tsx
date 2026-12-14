@@ -47,10 +47,16 @@ export default async function PackPage({ params }: Props) {
             <h1 className="mt-3 font-serif text-[clamp(60px,10vw,120px)] leading-[0.9] tracking-[-0.03em]">{pack.name}</h1>
             <p className="mt-3 text-base text-cocoa-700 md:text-lg">{pack.tagline[lang]}</p>
           </div>
-          <div className="relative mx-auto flex min-h-[440px] max-w-[1120px] items-end justify-end overflow-clip rounded-[24px] p-2.5 md:h-[540px] md:rounded-[32px] md:p-6">
-            <Photo name={pack.cover} color={pack.color} alt={pack.name} eager className="absolute inset-0" />
-            <div className="glass relative w-full rounded-[18px] p-4 text-cocoa md:max-w-[440px] md:rounded-[24px] md:p-6">
-              <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
+          {/* Photo and details side by side (stacked on phones) so the photo is never covered. */}
+          <div className="mx-auto grid max-w-[1120px] gap-3 md:grid-cols-[1.35fr_1fr] md:gap-5">
+            <div className="relative aspect-[4/5] overflow-clip rounded-[24px] md:aspect-auto md:h-[560px] md:rounded-[32px]">
+              <Photo name={pack.cover} color={pack.color} alt={pack.name} eager className="absolute inset-0" />
+              <span className="glass absolute left-3 top-3 rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-cocoa md:left-5 md:top-5">
+                {t.card.meta(pack.presets.length)}
+              </span>
+            </div>
+            <div className="flex flex-col rounded-[24px] border border-line bg-card p-5 text-cocoa md:rounded-[32px] md:p-8">
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-4">
                 {p.specs(pack.presets.length).map(([k, v]) => (
                   <div key={k}>
                     <dt className="text-[15px] font-semibold leading-snug">{k}</dt>
@@ -58,14 +64,14 @@ export default async function PackPage({ params }: Props) {
                   </div>
                 ))}
               </dl>
-              <div className="mt-4 border-t border-white/70 pt-4">
+              <div className="mt-5 border-t border-line pt-5 md:mt-auto">
                 <Price lang={lang} big />
                 <p className="mt-1 text-[13px] text-cocoa-700">{t.card.note}</p>
                 <div className="mt-4 flex gap-2">
-                  <a href="#examples" className="inline-flex h-11 flex-1 items-center justify-center rounded-full border border-cocoa/20 bg-white/60 px-4 text-sm font-medium transition-colors hover:bg-white md:flex-none">
+                  <a href="#examples" className="inline-flex h-11 flex-1 items-center justify-center rounded-full border border-line bg-surface px-4 text-sm font-medium transition-colors hover:bg-line">
                     {p.examples}
                   </a>
-                  <BuyButton pack={pack} lang={lang} className="flex-1 md:flex-none" />
+                  <BuyButton pack={pack} lang={lang} className="flex-1" />
                 </div>
               </div>
             </div>

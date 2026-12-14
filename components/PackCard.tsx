@@ -11,11 +11,11 @@ export function BuyButton({ pack, lang, className = "" }: { pack: Pack; lang: La
     </span>
   );
 
-  // No checkout link yet: say so on the button instead of a dead "Buy" that looks broken.
+  // No checkout link yet: the button stays inert; the tooltip says why.
   if (!href) {
     return (
-      <span role="link" aria-disabled="true" className={`${base} cursor-not-allowed opacity-75`}>
-        <span className="pl-1">{t.soon}</span>
+      <span role="link" aria-disabled="true" title={t.soon} className={`${base} cursor-not-allowed`}>
+        <span className="pl-1">{t.buy}</span>
         {arrow}
       </span>
     );
