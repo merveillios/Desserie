@@ -40,7 +40,7 @@ export function PackCard({ pack, lang, compact = false }: { pack: Pack; lang: La
         <BuyButton pack={pack} lang={lang} />
       </div>
       <p className="mt-2 flex items-baseline gap-2">
-        <span className="text-[22px] font-semibold tracking-tight">{PRICE[lang]}</span>
+        <span className="text-lg font-semibold tracking-tight">{PRICE[lang]}</span>
         <span className={`text-[13px] md:text-sm ${dark ? "text-cream/70" : "text-muted"}`}>{t.note}</span>
       </p>
     </div>

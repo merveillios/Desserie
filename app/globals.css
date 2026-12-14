@@ -69,3 +69,23 @@ body {
   outline: 2px solid var(--color-cherry);
   outline-offset: 3px;
 }
+
+/* Photos ease from a slight zoom as they scroll in. Pure CSS on the compositor, so it stays light
+   on phones; browsers without scroll timelines just show the photo still. */
+@keyframes scroll-zoom {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-zoom {
+      animation: scroll-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}

@@ -19,8 +19,8 @@ export function HowTo({ tabs, steps, photo }: { tabs: string[]; steps: [string, 
           </button>
         ))}
       </div>
-      <div className="relative overflow-hidden rounded-[26px] bg-[#c9b8a4] px-3 pb-3 pt-[120px] md:rounded-[32px] md:p-12">
-        {photo && <img src={photo} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />}
+      <div className="relative overflow-clip rounded-[26px] bg-[#c9b8a4] px-3 pb-3 pt-[120px] md:rounded-[32px] md:p-12">
+        {photo && <img src={photo} alt="" loading="lazy" decoding="async" className="scroll-zoom absolute inset-0 h-full w-full object-cover" />}
         <ol role="tabpanel" className="glass relative grid grid-cols-2 rounded-[20px] md:grid-cols-4 md:rounded-[28px]">
           {steps.map(([title, text], i) => (
             <li key={title} className="border-white/60 px-4 py-5 max-md:even:border-l max-md:[&:nth-child(n+3)]:border-t md:border-l md:px-8 md:py-9 md:first:border-l-0">

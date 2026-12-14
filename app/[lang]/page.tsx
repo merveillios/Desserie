@@ -28,7 +28,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Nav lang={lang} alt={`/${other}`} />
       <main>
         {/* Hero: full-bleed strip, cocoa overlay, wordmark */}
-        <section className="relative grid h-[min(88svh,760px)] min-h-[540px] place-items-center overflow-hidden text-cream">
+        <section className="relative grid h-[64svh] min-h-[460px] md:h-[min(88svh,760px)] md:min-h-[540px] place-items-center overflow-clip text-cream">
           <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 md:grid-cols-4 md:grid-rows-1">
             {HERO_PHOTOS.map((p, i) => (
               <Photo key={p} name={p} color={neutral} eager={i < 2} className="h-full" />
@@ -36,9 +36,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
           <div className="absolute inset-0 bg-cocoa/70" />
           <div className="relative flex flex-col items-center px-5 pt-10 text-center">
-            <h1 className="font-serif text-[clamp(84px,15vw,200px)] leading-[0.9] tracking-[-0.03em]">Desserie</h1>
+            <h1 className="font-serif text-[clamp(76px,15vw,200px)] leading-[0.9] tracking-[-0.03em]">Desserie</h1>
             <p className="mt-2 font-serif text-[clamp(22px,2.4vw,36px)] italic">{t.hero.sub}</p>
-            <Link href={`/${lang}#shop`} className="glass mt-10 inline-flex h-12 items-center gap-2 rounded-full px-7 text-[15px] font-medium text-cocoa transition-transform hover:-translate-y-0.5">
+            <Link href={`/${lang}#shop`} className="glass mt-7 inline-flex h-12 md:mt-10 items-center gap-2 rounded-full px-7 text-[15px] font-medium text-cocoa transition-transform hover:-translate-y-0.5">
               {t.hero.cta} <span aria-hidden>→</span>
             </Link>
           </div>
@@ -53,7 +53,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               const pack = PACKS[id];
               return (
                 <div key={id} className={`w-[84%] shrink-0 snap-center md:w-auto ${i === 0 ? "md:row-span-2" : ""}`}>
-                  <Tilt className={`relative h-[420px] overflow-hidden rounded-[24px] md:rounded-[32px] ${i === 0 ? "md:h-[600px]" : "md:h-[290px]"}`}>
+                  <Tilt className={`relative h-[420px] overflow-clip rounded-[24px] md:rounded-[32px] ${i === 0 ? "md:h-[600px]" : "md:h-[290px]"}`}>
                     <Photo name={pack.cover} color={pack.color} alt={pack.name} className="absolute inset-0" />
                     <Link href={`/${lang}/${id}`} data-cursor={t.view} aria-label={t.card.open(pack.name)} className="absolute inset-0" />
                     <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 md:inset-x-6 md:bottom-6 [&>*]:pointer-events-auto">
@@ -80,11 +80,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="px-5 md:px-12">
             <SectionTitle eyebrow={t.gallery.eyebrow} title={t.gallery.title} center={false} />
           </div>
-          <Gallery
-            shots={galleryShots(PACK_IDS)}
-            filters={[["all", t.gallery.all], ...PACK_IDS.map((id): [string, string] => [id, PACKS[id].name])]}
-            labels={{ ...t.gallery, view: t.view }}
-          />
+          <Gallery shots={galleryShots(PACK_IDS)} view={t.view} />
         </section>
 
         {/* How to */}
@@ -115,7 +111,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
         {/* Closing CTA */}
         <section className="px-5 pb-16 md:px-12 md:pb-28">
-          <Reveal className="relative mx-auto grid h-[440px] max-w-[1120px] place-items-center overflow-hidden rounded-[24px] md:h-[480px] md:rounded-[32px]">
+          <Reveal className="relative mx-auto grid h-[440px] max-w-[1120px] place-items-center overflow-clip rounded-[24px] md:h-[480px] md:rounded-[32px]">
             <div className="absolute inset-0 grid grid-cols-3">
               {CTA_PHOTOS.map((p) => (
                 <Photo key={p} name={p} color={neutral} className="h-full" />

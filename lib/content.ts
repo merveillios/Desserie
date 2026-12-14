@@ -98,7 +98,7 @@ export const T = {
     card: { meta: (n: number) => `${n} preset · HP & Laptop`, buy: "Beli", note: "sekali bayar · via Lynk", soon: "Link checkout segera dipasang", open: (name: string) => `Buka halaman ${name}` },
     view: "Lihat",
     compare: { eyebrow: "Sebelum & sesudah", title: "Geser. Lihat bedanya.", sub: "Sisi kiri foto asli. Sisi kanan setelah satu tap.", before: "Sebelum", after: "Sesudah", slider: "Geser untuk membandingkan", hint: "pilih contoh lain buat ganti fotonya", sample: "Contoh" },
-    gallery: { eyebrow: "Galeri", title: "Dibuat dengan Desserie.", all: "Semua", prev: "Sebelumnya", next: "Berikutnya", pause: "Jeda galeri", play: "Putar galeri" },
+    gallery: { eyebrow: "Galeri", title: "Dibuat dengan Desserie." },
     how: {
       eyebrow: "Cara pakai",
       title: "Siap dalam dua menit.",
@@ -150,7 +150,7 @@ export const T = {
     card: { meta: (n: number) => `${n} presets · Mobile & Desktop`, buy: "Buy", note: "one-time · via Polar", soon: "Checkout link coming soon", open: (name: string) => `Open the ${name} page` },
     view: "View",
     compare: { eyebrow: "Before & after", title: "Drag. See the difference.", sub: "The left side is the original photo. The right side is one tap later.", before: "Before", after: "After", slider: "Drag to compare", hint: "pick another sample to switch the photo", sample: "Sample" },
-    gallery: { eyebrow: "Gallery", title: "Made with Desserie.", all: "All", prev: "Previous", next: "Next", pause: "Pause gallery", play: "Play gallery" },
+    gallery: { eyebrow: "Gallery", title: "Made with Desserie." },
     how: {
       eyebrow: "How to use",
       title: "Ready in two minutes.",

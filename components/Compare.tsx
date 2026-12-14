@@ -43,7 +43,7 @@ export function Compare({ packs, labels, className = "" }: { packs: ComparePack[
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={pos}
-        className="relative aspect-[4/5] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[24px] sm:aspect-[3/2] md:rounded-[32px]"
+        className="relative aspect-[4/5] w-full cursor-ew-resize touch-pan-y select-none overflow-clip rounded-[24px] sm:aspect-[3/2] md:rounded-[32px]"
         style={{ backgroundColor: pack.color }}
         onPointerDown={(e) => {
           dragging.current = true;
@@ -108,7 +108,7 @@ export function Compare({ packs, labels, className = "" }: { packs: ComparePack[
               aria-label={`${labels.sample}: ${s.label}`}
               aria-pressed={i === sampleIdx}
               onClick={() => setSampleIdx(i)}
-              className={`size-14 overflow-hidden rounded-2xl border-2 transition md:size-16 ${i === sampleIdx ? "border-cocoa" : "border-transparent opacity-70 hover:opacity-100"}`}
+              className={`size-14 overflow-clip rounded-2xl border-2 transition md:size-16 ${i === sampleIdx ? "border-cocoa" : "border-transparent opacity-70 hover:opacity-100"}`}
               style={{ backgroundColor: pack.color }}
             >
               {s.before && <img src={s.before} alt="" className="h-full w-full object-cover" />}

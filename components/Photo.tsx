@@ -22,7 +22,7 @@ export function Photo({
 }) {
   const src = photoSrc(name);
   return (
-    <div className={`overflow-hidden ${className}`} style={{ backgroundColor: color }}>
+    <div className={`overflow-clip ${className}`} style={{ backgroundColor: color }}>
       {src && (
         <img
           src={src}
@@ -30,7 +30,7 @@ export function Photo({
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : undefined}
           decoding="async"
-          className="h-full w-full object-cover"
+          className="scroll-zoom h-full w-full object-cover"
         />
       )}
     </div>

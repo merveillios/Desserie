@@ -47,24 +47,24 @@ export default async function PackPage({ params }: Props) {
             <h1 className="mt-4 font-serif text-[clamp(72px,11vw,136px)] leading-[0.9] tracking-[-0.03em]">{pack.name}</h1>
             <p className="mt-4 text-lg text-cocoa-700 md:text-xl">{pack.tagline[lang]}</p>
           </div>
-          <div className="relative mx-auto flex min-h-[560px] max-w-[1120px] items-end justify-end overflow-hidden rounded-[24px] p-2.5 md:h-[580px] md:rounded-[32px] md:p-6">
+          <div className="relative mx-auto flex min-h-[480px] max-w-[1120px] items-end justify-end overflow-clip rounded-[24px] p-2.5 md:h-[580px] md:rounded-[32px] md:p-6">
             <Photo name={pack.cover} color={pack.color} alt={pack.name} eager className="absolute inset-0" />
-            <div className="glass relative w-full rounded-[22px] p-6 text-cocoa md:max-w-[540px] md:rounded-[28px] md:p-8">
+            <div className="glass relative w-full rounded-[20px] p-4 text-cocoa md:max-w-[480px] md:rounded-[28px] md:p-7">
               <dl className="divide-y divide-white/70">
                 {p.specs(pack.presets.length).map(([k, v]) => (
-                  <div key={k} className="flex items-baseline justify-between gap-6 py-3 first:pt-0">
+                  <div key={k} className="flex items-baseline justify-between gap-4 py-2 text-sm first:pt-0 md:py-2.5 md:text-[15px]">
                     <dt className="font-medium">{k}</dt>
-                    <dd className="text-right text-sm text-cocoa-700">{v}</dd>
+                    <dd className="text-right text-[13px] text-cocoa-700 md:text-sm">{v}</dd>
                   </div>
                 ))}
               </dl>
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/70 pt-5">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/70 pt-3 md:mt-4 md:pt-4">
                 <p>
-                  <span className="block text-[22px] font-semibold tracking-tight">{PRICE[lang]}</span>
-                  <span className="text-sm text-muted">{t.card.note}</span>
+                  <span className="block text-lg font-semibold tracking-tight">{PRICE[lang]}</span>
+                  <span className="text-[13px] text-muted">{t.card.note}</span>
                 </p>
                 <div className="flex gap-2">
-                  <Link href="#examples" className="inline-flex h-12 items-center rounded-full border border-cocoa/20 bg-white/60 px-5 text-[15px] font-medium transition-colors hover:bg-white">
+                  <Link href="#examples" className="inline-flex h-11 items-center rounded-full border border-cocoa/20 bg-white/60 px-4 text-sm font-medium md:h-12 md:px-5 md:text-[15px] transition-colors hover:bg-white">
                     {p.examples}
                   </Link>
                   <BuyButton pack={pack} lang={lang} />
@@ -111,7 +111,7 @@ export default async function PackPage({ params }: Props) {
           <div className="px-5 md:px-12">
             <SectionTitle eyebrow={t.gallery.eyebrow} title={p.galleryTitle(pack.name)} center={false} />
           </div>
-          <Gallery shots={galleryShots([id])} labels={{ ...t.gallery, view: t.view }} />
+          <Gallery shots={galleryShots([id])} view={t.view} />
         </section>
 
         {/* Other packs */}
@@ -120,7 +120,7 @@ export default async function PackPage({ params }: Props) {
           <div className="mx-auto grid max-w-[1120px] gap-4 md:grid-cols-2 md:gap-5">
             {others.map((oid) => (
               <Reveal key={oid}>
-                <Tilt className="relative h-[380px] overflow-hidden rounded-[24px] md:h-[400px] md:rounded-[32px]">
+                <Tilt className="relative h-[380px] overflow-clip rounded-[24px] md:h-[400px] md:rounded-[32px]">
                   <Photo name={PACKS[oid].cover} color={PACKS[oid].color} alt={PACKS[oid].name} className="absolute inset-0" />
                   <Link href={`/${lang}/${oid}`} data-cursor={t.view} aria-label={t.card.open(PACKS[oid].name)} className="absolute inset-0" />
                   <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 md:inset-x-6 md:bottom-6 [&>*]:pointer-events-auto">
