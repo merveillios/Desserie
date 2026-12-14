@@ -9,6 +9,7 @@ import { Badge, PackCard } from "@/components/PackCard";
 import { Photo, photoSrc } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { Tilt } from "@/components/Tilt";
+import { Ticker } from "@/components/Ticker";
 import { PACKS, PACK_IDS, T, isLang } from "@/lib/content";
 import { comparePacks, galleryShots } from "@/lib/props";
 import { SectionTitle } from "@/components/SectionTitle";
@@ -43,6 +44,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </a>
           </div>
         </section>
+
+        <Ticker items={t.ticker(t.promo.off, t.card.meta(PACK_IDS.reduce((n, id) => n + PACKS[id].presets.length, 0)).split(" · ")[0])} photos={galleryShots(PACK_IDS)} />
 
         {/* Shop: bento with glass cards */}
         <section id="shop" className="px-5 py-16 md:px-12 md:py-28">

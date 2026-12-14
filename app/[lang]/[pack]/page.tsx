@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Compare } from "@/components/Compare";
+import { Cover } from "@/components/Cover";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { Nav } from "@/components/Nav";
@@ -10,6 +11,7 @@ import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
 import { Tilt } from "@/components/Tilt";
+import { Ticker } from "@/components/Ticker";
 import { PACKS, PACK_IDS, T, isLang, isPack } from "@/lib/content";
 import { comparePacks, galleryShots } from "@/lib/props";
 
@@ -42,19 +44,15 @@ export default async function PackPage({ params }: Props) {
       <main>
         {/* Hero */}
         <section className="px-5 pb-14 pt-24 md:px-12 md:pb-24 md:pt-32">
-          <div className="mb-8 flex flex-col items-center text-center md:mb-12">
-            <p className="eyebrow">{p.eyebrow}</p>
-            <h1 className="mt-3 font-serif text-[clamp(60px,10vw,120px)] leading-[0.9] tracking-[-0.03em]">{pack.name}</h1>
-            <p className="mt-3 text-base text-cocoa-700 md:text-lg">{pack.tagline[lang]}</p>
-          </div>
           {/* One product card: photo and details together (side by side on laptop, stacked on phones). */}
           <div className="glass mx-auto grid max-w-[1040px] gap-4 rounded-[28px] p-2.5 md:grid-cols-2 md:gap-6 md:rounded-[36px] md:p-3.5">
-            <div className="relative aspect-[4/5] overflow-clip rounded-[20px] md:aspect-auto md:min-h-[440px] md:rounded-[26px]">
-              <Photo name={pack.cover} color={pack.color} alt={pack.name} eager className="absolute inset-0" />
-              <span className="glass absolute left-3 top-3 rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-cocoa md:left-5 md:top-5">
-                {t.card.meta(pack.presets.length)}
-              </span>
-            </div>
+            <Cover
+              shots={galleryShots([id]).slice(0, 4)}
+              name={pack.name}
+              sub={t.hero.sub}
+              meta={t.card.meta(pack.presets.length).replace("·", "•")}
+              off={t.promo.off}
+            />
             <div className="flex flex-col px-2.5 pb-2.5 text-cocoa md:py-4 md:pl-0 md:pr-4">
               <h2 className="font-serif text-[28px] leading-[1.05] tracking-[-0.01em] md:text-[32px]">{pack.mood.title[lang]}</h2>
               {/* Marketplace-style description: two lines, tap to show all (CSS only). */}
@@ -88,6 +86,8 @@ export default async function PackPage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        <Ticker items={t.ticker(t.promo.off, t.card.meta(pack.presets.length).split(" · ")[0])} photos={galleryShots([id])} />
 
         {/* Before / after */}
         <section id="examples" className="bg-surface px-5 py-16 md:px-12 md:py-28">

@@ -116,6 +116,7 @@ export const T = {
     nav: { shop: "Toko", gallery: "Galeri", how: "Cara pakai", contact: "Kontak", cta: "Lihat preset", menu: "Menu", lang: "Ganti bahasa" },
     hero: { sub: "Preset Lightroom", cta: "Beli preset" },
     promo: { off: "Hemat 56%", was: "Harga normal" },
+    ticker: (off: string, count: string): [string, string][] => [[off, "harga rilis"], [count, "siap pakai"], [".XMP + .DNG", "dua format"], ["HP", "& laptop"], ["1 tap", "langsung jadi"], ["Sekali bayar", "punya selamanya"]],
     shop: { eyebrow: "Preset", title: "Pilih rasamu.", sub: "Sekali bayar, punya selamanya. Harga promo selama masa rilis." },
     card: { meta: (n: number) => `${n} preset · HP & Laptop`, buy: "Beli", note: "sekali bayar · via Lynk", soon: "Link checkout segera dipasang", open: (name: string) => `Buka halaman ${name}` },
     view: "Lihat",
@@ -152,7 +153,6 @@ export const T = {
       locale: "Indonesia · Bahasa Indonesia",
     },
     product: {
-      eyebrow: "Paket preset Lightroom",
       specs: (n: number) => [[String(n), "preset"], [".XMP + .DNG", "dua format"], ["HP + Laptop", "Lightroom & Camera Raw"], ["Amount", "slider buat atur kekuatan"]],
       examples: "Lihat contoh",
       more: "Selengkapnya",
@@ -171,6 +171,7 @@ export const T = {
     nav: { shop: "Shop", gallery: "Gallery", how: "How to use", contact: "Contact", cta: "Shop presets", menu: "Menu", lang: "Change language" },
     hero: { sub: "Lightroom presets", cta: "Buy presets" },
     promo: { off: "Save 56%", was: "Regular price" },
+    ticker: (off: string, count: string): [string, string][] => [[off, "launch price"], [count, "ready to use"], [".XMP + .DNG", "both formats"], ["Mobile", "& desktop"], ["1 tap", "done"], ["Pay once", "keep it forever"]],
     shop: { eyebrow: "Presets", title: "Pick your mood.", sub: "Pay once, keep it forever. Launch price for a limited time." },
     card: { meta: (n: number) => `${n} presets · Mobile & Desktop`, buy: "Buy", note: "one-time · via Polar", soon: "Checkout link coming soon", open: (name: string) => `Open the ${name} page` },
     view: "View",
@@ -207,7 +208,6 @@ export const T = {
       locale: "Indonesia · English",
     },
     product: {
-      eyebrow: "Lightroom preset pack",
       specs: (n: number) => [[String(n), "presets"], [".XMP + .DNG", "both formats"], ["Mobile + Desktop", "Lightroom & Camera Raw"], ["Amount", "slider for strength"]],
       examples: "See examples",
       more: "Read more",

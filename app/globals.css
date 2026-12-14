@@ -80,6 +80,20 @@ body {
     transform: scale(1);
   }
 }
+/* Sprocket holes along the top and bottom of the film strip (Ticker.tsx). */
+@utility film {
+  background-image: linear-gradient(90deg, var(--color-page) 0 12px, transparent 12px), linear-gradient(90deg, var(--color-page) 0 12px, transparent 12px);
+  background-size: 26px 8px;
+  background-repeat: repeat-x;
+  background-position: 0 8px, 0 calc(100% - 8px);
+}
+
+/* Slow drift on the pack cover photos (Cover.tsx). */
+@keyframes drift {
+  to {
+    transform: scale(1.08) translate(-1.5%, -1%);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .scroll-zoom {
